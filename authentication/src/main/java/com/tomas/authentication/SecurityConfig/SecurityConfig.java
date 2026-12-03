@@ -11,7 +11,7 @@ import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 @EnableWebSecurity 
 public class SecurityConfig {
 
-    @Bean 
+    @Bean //prueba
     public InMemoryUserDetailsManager userDetailsService(){
         UserDetails usuario = User
             .withUsername("tomas")
