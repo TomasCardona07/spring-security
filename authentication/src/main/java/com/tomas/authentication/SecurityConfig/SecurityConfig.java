@@ -15,30 +15,6 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableWebSecurity 
 public class SecurityConfig {
 
-    @Bean 
-    PasswordEncoder passwordEncoder(){
-        return new BCryptPasswordEncoder();
-    }
-
-    @Bean 
-    SecurityFilterChain securityFilterChain(HttpSecurity http, DaoAuthenticationProvider provider) throws Exception {
-
-        return http
-            .authenticationProvider(provider)
-            .authorizeHttpRequests(auth -> auth
-                .requestMatchers(
-                    "/",
-                    "/index.html",
-                    "/styles.css",
-                    "/app.js",
-                    "/api/auth/register",
-                    "/api/auth/login"
-                ).permitAll()
-                .anyRequest().authenticated()
-            )
-            .formLogin(form -> form.disable())
-            .build();
-    }
 
     @Bean 
     DaoAuthenticationProvider daoAuthenticationProvider(UserDetailsService userDetailsService, PasswordEncoder passwordEncoder) {
