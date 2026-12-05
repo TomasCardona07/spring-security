@@ -42,6 +42,7 @@ public class SecurityConfig {
 
     @Bean 
     DaoAuthenticationProvider daoAuthenticationProvider(UserDetailsService userDetailsService, PasswordEncoder passwordEncoder) {
+        // UserDetailsService trae loadByUsername() interno
         DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userDetailsService); //Esto es un constructor
         provider.setPasswordEncoder(passwordEncoder);
         return provider;
