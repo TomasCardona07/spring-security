@@ -11,7 +11,7 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig {
 
     @Bean 
-    SecurityFilterChain securityFiler(HttpSecurity http) throws Exception{
+    SecurityFilterChain securityFilter(HttpSecurity http) throws Exception{
         return http.authorizeHttpRequests(rules -> rules
             .requestMatchers("/api/publico").permitAll()
             .anyRequest().authenticated()
