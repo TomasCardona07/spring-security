@@ -2,6 +2,7 @@ package com.tomas.authentication;
 
 import java.util.Collections;
 import org.jspecify.annotations.Nullable;
+import org.springframework.context.annotation.Bean;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -31,6 +32,11 @@ public class MiAuthenticationProvider implements AuthenticationProvider {
     @Override
     public boolean supports(Class<?> authentication) {
         return UsernamePasswordAuthenticationToken.class.isAssignableFrom(authentication);
+    }
+
+    @Bean
+    MiAuthenticationProvider miAuthenticationProvider(){
+        return new MiAuthenticationProvider();
     }
 
 }
