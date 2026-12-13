@@ -8,7 +8,6 @@ import org.springframework.security.authentication.ProviderManager;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.web.SecurityFilterChain;
-
 import com.tomas.authentication.MiAuthenticationProvider;
 
 @Configuration 
@@ -17,7 +16,8 @@ public class SecurityConfig {
 
     @Bean 
     SecurityFilterChain securityFilter(HttpSecurity http, AuthenticationManager authenticationManager) throws Exception{
-        return http.authorizeHttpRequests(rules -> rules
+        return http
+            .authorizeHttpRequests(rules -> rules
             .requestMatchers("/api/publico").permitAll()
             .anyRequest().authenticated()
         )
