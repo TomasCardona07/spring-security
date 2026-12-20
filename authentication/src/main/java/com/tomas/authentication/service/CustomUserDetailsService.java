@@ -25,9 +25,10 @@ public class CustomUserDetailsService implements UserDetailsService { //Interfaz
                 new UsernameNotFoundException("Usuario no encontrado")
             );
 
-        return User.withUsername(usuario.getName()) //User representa el usuario de spring security
+        return User.withUsername(usuario
+            .getName()) //User representa el usuario de spring security
             .password(usuario.getPassword())
-            .roles("USER")
+            .authorities("ROLE USER")
             .build();
     }
 }

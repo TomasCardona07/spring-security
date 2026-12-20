@@ -23,7 +23,7 @@ public class MiAuthenticationProvider implements AuthenticationProvider {
             throw new BadCredentialsException("Esta malo socio");
         }
         return UsernamePasswordAuthenticationToken.authenticated(
-            principal, 
+            principal,
             null,
             Collections.emptyList());
     }

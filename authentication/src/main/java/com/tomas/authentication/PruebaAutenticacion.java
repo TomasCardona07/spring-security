@@ -11,7 +11,7 @@ public class PruebaAutenticacion {
     
     public void checkAuthentication(){
         SecurityContext context = SecurityContextHolder.getContext(); //Extrae el contexto
-        Authentication auth = context.getAuthentication(); //guarda la autenticacion(informacion)
+        Authentication auth = context.getAuthentication(); 
         System.out.println(auth.getName());
         System.out.println(auth.getCredentials());
     }

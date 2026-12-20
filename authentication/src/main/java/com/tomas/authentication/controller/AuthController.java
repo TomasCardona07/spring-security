@@ -2,9 +2,8 @@ package com.tomas.authentication.controller;
 
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
+import com.tomas.authentication.service.AuthService;
 import java.net.PasswordAuthentication;
-
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -14,24 +13,18 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/auth")
 public class AuthController {
 
-    private final AuthenticationManager authenticationManager;
+    private final AuthService authService;
 
-    public AuthController(AuthenticationManager authenticationManager) {
-        this.authenticationManager = authenticationManager;
+    public AuthController(AuthService authService){
+        this.authService = authService;
     }
 
-
     @PostMapping("/login")
-    public void infoUser(@RequestBody LoginRequest request) {
-        UsernamePasswordAuthenticationToken token =
-            new UsernamePasswordAuthenticationToken(
-                request.getUsername(), //getPrincipal()
-                request.getPassword() //getCredentials()
-        );
-        Authentication authentication = authenticationManager.authenticate(token);
+    public String login(@RequestBody LoginRequest request) {
+        return authService.login(request);
     }
     
 }
