@@ -23,6 +23,6 @@ public class AuthService {
                 request.getPassword()
             )
         );
-        return jwtService.generateToken(request.getUsername);
+        return jwtService.generateToken(request.getUsername());
     }
 }

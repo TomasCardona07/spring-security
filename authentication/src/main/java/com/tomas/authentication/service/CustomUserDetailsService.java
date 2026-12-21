@@ -28,7 +28,7 @@ public class CustomUserDetailsService implements UserDetailsService { //Interfaz
         return User.withUsername(usuario
             .getName()) //User representa el usuario de spring security
             .password(usuario.getPassword())
-            .authorities("ROLE USER")
+            .roles("USER") //se pone prefijo "ROLE_" adelante
             .build();
     }
 }
